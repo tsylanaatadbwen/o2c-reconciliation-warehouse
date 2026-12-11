@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_products
+    columns:
+      - name: sku_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_dates
+    columns:
+      - name: date_day
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_orders
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: sku_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: sku_id
+      - name: order_date
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_dates')
+              field: date_day
+      - name: true_net_profit
+        tests:
+          - not_null
