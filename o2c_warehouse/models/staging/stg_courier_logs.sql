@@ -1,15 +1,14 @@
 WITH source AS (
-    SELECT * FROM {{ source('raw_o2c', 'raw_payments') }}
+    SELECT * FROM {{ source('raw_o2c', 'raw_courier_logs') }}
 )
 
 SELECT
-    UPPER(TRIM(txn_id)) AS txn_id,
-    NULLIF(REPLACE(UPPER(TRIM(order_ref_id)), '#ORD-', ''), '') AS order_id,
-    NULLIF(TRIM(customer_phone), '') AS customer_phone,
-    TRIM(txn_type) AS txn_type,
-    txn_timestamp::TIMESTAMP AS txn_timestamp,
-    DATE(txn_timestamp) AS txn_date,
-    gross_collected::NUMERIC(12, 2) AS gross_collected,
-    gateway_fee::NUMERIC(12, 2) AS gateway_fee,
-    net_settled_amount::NUMERIC(12, 2) AS net_settled_amount
+    UPPER(TRIM(waybill_id)) AS waybill_id,
+    SUBSTRING(reference_note FROM '([0-9]{5,})') AS order_id,
+    reference_note AS raw_reference_note,
+    TRIM(delivery_status) AS delivery_status,
+    scan_timestamp::TIMESTAMP AS scan_timestamp,
+    DATE(scan_timestamp) AS scan_date,
+    billed_weight_kg::NUMERIC(10, 2) AS billed_weight_kg,
+    courier_charge::NUMERIC(12, 2) AS courier_charge
 FROM source
