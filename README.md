@@ -3,7 +3,7 @@
 An end-to-end data warehouse (**Python + PostgreSQL + dbt Core + Power BI**) that matches messy e-commerce orders, payment gateway logs, and courier invoices to calculate real order-level profit and catch billing leaks.
 
 ### Key Results at a Glance
-* **$7.5M Gross Sales $\rightarrow$ $2.6M True Net Profit (42.9% Margin):** Accounts for discounts, cancelled/refused orders, refunds, product cost (COGS), gateway fees, and courier charges.
+* **$7.5M Gross Sales -> $2.6M True Net Profit (42.9% Margin):** Accounts for discounts, cancelled/refused orders, refunds, product cost (COGS), gateway fees, and courier charges.
 * **$393.8K in Cash Leaks Isolated Across 7,411 Orders:**
   * **$215.2K Unsettled Receivables:** Delivered orders older than 7 days with missing payment payouts.
   * **$115.3K RTO Logistics Loss:** Forward and return shipping fees lost on refused Cash-on-Delivery orders.
