@@ -34,10 +34,10 @@ flowchart LR
 
 
 #### Visual Proof
-1. Gross-to-Net P&L Overview (Power BI)
-2. Cash Leaks & Order-Level Dispute Queue (Power BI)
-3. Star Schema Data Model (analytics Schema + Disconnected Waterfall Bridge)
-4. Automated dbt Build & Cash Leak Audit Tests
+1. ![Gross-to-Net P&L Dashboard](docs/pg1_pn.png)
+2. ![Cash Leaks and Dispute Queue](docs/pg2_leaks.png)
+3. ![Star Schema Model](docs/star_schema.png)
+4. ![dbt Test Output](docs/dbt_tests.png)
 
 ### Repository Structure
 ```text
